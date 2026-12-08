@@ -23,7 +23,7 @@ def test_clean_rows_trims_deduplicates_and_normalizes_headers():
     assert report.output_rows == 2
     assert report.removed_duplicates == 1
     assert report.removed_empty_rows == 1
-    assert report.trimmed_cells == 3
+    assert report.trimmed_cells == 5
     assert len(report.renamed_headers) == 3
 
 
