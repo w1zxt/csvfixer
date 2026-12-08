@@ -2,6 +2,8 @@
 
 **Local-first CSV and Excel cleanup — without uploading your files.**
 
+![CSVFixer preview illustration](docs/preview.svg)
+
 CSVFixer is a small Python toolkit and optional Streamlit interface for cleaning messy CSV and XLSX spreadsheets. It trims accidental whitespace, removes blank and duplicate rows, normalizes headers, and writes a machine-readable report.
 
 ## Features
