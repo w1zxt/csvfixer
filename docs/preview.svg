@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" rx="24" fill="#0b1220"/>
+<rect x="28" y="28" width="944" height="504" rx="18" fill="#111c2f" stroke="#29384f"/>
+<text x="64" y="88" fill="#f3f6fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">CSVFixer</text>
+<text x="64" y="122" fill="#9eb0c8" font-family="Arial,sans-serif" font-size="16">Local spreadsheet cleanup · preview illustration</text>
+<rect x="64" y="158" width="872" height="52" rx="10" fill="#1d2b42"/>
+<text x="88" y="191" fill="#a9bdd7" font-family="Arial,sans-serif" font-size="15">COLUMN</text>
+<text x="370" y="191" fill="#a9bdd7" font-family="Arial,sans-serif" font-size="15">BEFORE</text>
+<text x="665" y="191" fill="#a9bdd7" font-family="Arial,sans-serif" font-size="15">AFTER</text>
+<g font-family="Arial,sans-serif" font-size="18">
+<text x="88" y="258" fill="#eaf0f8">customer_name</text><text x="370" y="258" fill="#f5c46b">" Alice "</text><text x="665" y="258" fill="#72dfac">Alice</text>
+<text x="88" y="318" fill="#eaf0f8">order_total</text><text x="370" y="318" fill="#f5c46b">" 1200 "</text><text x="665" y="318" fill="#72dfac">1200</text>
+<text x="88" y="378" fill="#eaf0f8">duplicate row</text><text x="370" y="378" fill="#f5c46b">2 identical rows</text><text x="665" y="378" fill="#72dfac">1 row kept</text>
+</g>
+<rect x="64" y="426" width="872" height="70" rx="12" fill="#173a35"/>
+<text x="88" y="468" fill="#72dfac" font-family="Arial,sans-serif" font-size="20" font-weight="700">3 rows kept · 1 duplicate removed · source file unchanged</text>
+</svg>
