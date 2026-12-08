@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import io
 import json
 import re
 from dataclasses import asdict, dataclass, field
@@ -62,7 +63,7 @@ def _read_csv(path: Path) -> tuple[list[list[Any]], str, str]:
     except csv.Error:
         delimiter = ","
 
-    rows = list(csv.reader(text.splitlines(), delimiter=delimiter, strict=True))
+    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True))
     return rows, encoding, delimiter
 
 
