@@ -1,5 +1,7 @@
 # CSVFixer
 
+**Project guide:** [https://w1zxt.github.io/csv-excel-cleanup.html](https://w1zxt.github.io/csv-excel-cleanup.html)
+
 **Local-first CSV and Excel cleanup — without uploading your files.**
 
 ![CSVFixer preview illustration](docs/preview.svg)
