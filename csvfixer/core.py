@@ -63,7 +63,10 @@ def _read_csv(path: Path) -> tuple[list[list[Any]], str, str]:
     except csv.Error:
         delimiter = ","
 
-    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True))
+    try:
+        rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True))
+    except csv.Error as exc:
+        raise ValueError(f"Invalid CSV structure: {exc}") from exc
     return rows, encoding, delimiter
 
 
@@ -185,6 +188,10 @@ def process_file(
     source = Path(input_path)
     if not source.is_file():
         raise FileNotFoundError(f"Input file not found: {source}")
+    report_file = Path(report_path) if report_path else None
+    if report_file and report_file.resolve() == source.resolve():
+        raise ValueError("JSON report path must be different from the input path.")
+
     rows, encoding, delimiter = read_table(source, sheet=sheet)
     cleaned, report = clean_rows(rows, options)
     report.encoding = encoding
@@ -199,6 +206,8 @@ def process_file(
             raise ValueError("Output path must be different from the input path.")
         if destination.suffix.lower() != source.suffix.lower():
             raise ValueError("Output extension must match the input format.")
+        if report_file and report_file.resolve() == destination.resolve():
+            raise ValueError("JSON report path must be different from the output path.")
         if destination.exists() and not force:
             raise FileExistsError(
                 f"Output already exists: {destination}. Use --force to overwrite it."
@@ -209,8 +218,7 @@ def process_file(
         else:
             _write_xlsx(destination, cleaned)
 
-    if report_path:
-        report_file = Path(report_path)
+    if report_file:
         report_file.parent.mkdir(parents=True, exist_ok=True)
         report_file.write_text(
             json.dumps(report.to_dict(), ensure_ascii=False, indent=2),
